@@ -70,10 +70,10 @@ jobs:
       image_tag: "${{ matrix.python_version }}"
       containerfile: python/Containerfile
       build_args: >
-        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:9-minimal,
+        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:10-minimal,
         PYTHON_VERSION=${{ matrix.python_version }}
       platforms: linux/amd64,linux/arm64
-      description: Python ${{ matrix.python_version }} container image based on Rocky Linux 9 minimal for SPK
+      description: Python ${{ matrix.python_version }} container image based on Rocky Linux 10 minimal for SPK
 
   nodejs:
     uses: ./.github/workflows/podman-build-and-publish.yaml
