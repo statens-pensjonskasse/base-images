@@ -69,7 +69,7 @@ Node.js 26 is the current LTS release. Please upgrade to `26` / `26-builder`.
 Based on the Rocky Linux 10 minimal images.
 Includes the specified Python version with pip, MSSQL ODBC driver, and Poetry for dependency management.
 
-Available versions: `3.12`, `3.13`
+Available versions: `3.12`, `3.13`, `3.14`
 
 ## 🐘 PHP
 
