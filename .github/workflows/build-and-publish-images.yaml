@@ -140,11 +140,11 @@ jobs:
       image_tag: "${{ matrix.go_version }}-${{ matrix.arch_suffix }}"
       containerfile: go/Containerfile
       build_args: >
-        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:9-minimal,
+        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:10-minimal,
         GO_VERSION=${{ matrix.go_version }}
       platforms: ${{ matrix.platform }}
       runner_tag: ${{ matrix.runner_tag }}
-      description: Go container image based on Rocky Linux 9 minimal for SPK
+      description: Go container image based on Rocky Linux 10 minimal for SPK
 
   go-manifest:
     needs: go
