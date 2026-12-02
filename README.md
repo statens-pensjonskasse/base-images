@@ -40,7 +40,7 @@ in your build file, as root, before `dnf install`.
 Based on the previous Rocky Linux 10 minimal images.
 We create both JRE and JDK flavours of the images.
 
-Available versions: `21-jre`, `25-jre`, `21-jdk`, `25-jdk`
+Available versions: `25-jre`, `25-jdk`
 
 ## 🟩 Node.js
 

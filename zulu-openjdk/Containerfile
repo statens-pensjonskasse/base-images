@@ -1,7 +1,7 @@
 ARG BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:10-minimal
 FROM ${BASE_IMAGE}
 
-ARG JAVA_VERSION=21
+ARG JAVA_VERSION=25
 ARG JAVA_TYPE=jdk
 ARG PACKAGE_MANAGER=microdnf
 ARG PACKAGE_MANAGER_FLAGS="--assumeyes --nodocs --setopt=install_weak_deps=0"
