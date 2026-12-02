@@ -50,11 +50,11 @@ jobs:
       image_tag: "${{ matrix.java_version }}-${{ matrix.java_type }}"
       containerfile: zulu-openjdk/Containerfile
       build_args: >
-        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:9-minimal,
+        BASE_IMAGE=ghcr.io/statens-pensjonskasse/rockylinux:10-minimal,
         JAVA_VERSION=${{ matrix.java_version }},
         JAVA_TYPE=${{ matrix.java_type }}
       platforms: linux/amd64,linux/arm64
-      description: "Java ${{ matrix.java_version }} ${{ matrix.java_type }} (Zulu OpenJDK) container image based on Rocky Linux 9 minimal for SPK"
+      description: "Java ${{ matrix.java_version }} ${{ matrix.java_type }} (Zulu OpenJDK) container image based on Rocky Linux 10 minimal for SPK"
 
   python:
     uses: ./.github/workflows/podman-build-and-publish.yaml
