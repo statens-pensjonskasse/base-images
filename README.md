@@ -80,7 +80,7 @@ Application runs as non-root (User "app", uid 1000).
 
 ## 🐹 Go
 
-Based on the Rocky Linux 9 minimal images.
+Based on the Rocky Linux 10 minimal images.
 Includes the specified Go version.
 
 Available versions: `1.26.x`, `1.27.x`
