@@ -88,7 +88,6 @@ jobs:
           - { nodejs: 26, npm: 12, rockylinux_version: 10 }
         type:
           - { tag: ' ', additional_packages: ' ' }
-          - { tag: -builder, additional_packages: git nss freetype harfbuzz gcc-c++ make bzip2 gtk2-devel gtk3-devel libnotify-devel GConf2 nss libXScrnSaver alsa-lib chromium }
     with:
       image_name: nodejs
       image_tag: "${{ matrix.version.nodejs }}${{ matrix.type.tag }}"
