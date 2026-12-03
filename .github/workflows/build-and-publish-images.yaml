@@ -84,11 +84,10 @@ jobs:
     strategy:
       matrix:
         version:
-          - { nodejs: 24, npm: 11, rockylinux_version: 9 }
-          - { nodejs: 26, npm: 12, rockylinux_version: 9 }
+          - { nodejs: 24, npm: 11, rockylinux_version: 10 }
+          - { nodejs: 26, npm: 12, rockylinux_version: 10 }
         type:
           - { tag: ' ', additional_packages: ' ' }
-          - { tag: -builder, additional_packages: git nss freetype harfbuzz gcc-c++ make bzip2 xorg-x11-server-Xvfb gtk2-devel gtk3-devel libnotify-devel GConf2 nss libXScrnSaver alsa-lib chromium }
     with:
       image_name: nodejs
       image_tag: "${{ matrix.version.nodejs }}${{ matrix.type.tag }}"
@@ -99,7 +98,7 @@ jobs:
         NPM_VERSION=${{ matrix.version.npm }},
         ADDITIONAL_PACKAGES=\"${{ matrix.type.additional_packages }}\"
       platforms: linux/amd64,linux/arm64
-      description: "Node.js ${{ matrix.version.nodejs }}${{ matrix.type.tag }} container image based on Rocky Linux 9 minimal for SPK"
+      description: "Node.js ${{ matrix.version.nodejs }}${{ matrix.type.tag }} container image based on Rocky Linux 10 minimal for SPK"
 
   php-mssql-84:
     uses: ./.github/workflows/podman-build-and-publish.yaml
