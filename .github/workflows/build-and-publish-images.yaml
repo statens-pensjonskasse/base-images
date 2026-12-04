@@ -111,7 +111,7 @@ jobs:
         #NB! ved renovates på denne skal det opprettes nytt innslag for versjonen i matrisen
         # i |PR for matrisen settes også siste versjon inn som default i Containerfile!
         # Renovate på major/minor bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
-        php_version: [ 8.4, 8.6 ]
+        php_version: [ 8.4 ]
     with:
       image_name: php-mssql
       image_tag: "${{ matrix.php_version }}"

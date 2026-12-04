@@ -71,7 +71,7 @@ Not available on arm64.
 Based on the official PHP image, adding SPK CA, locale, MSSQL support and composer.
 Application runs as non-root (User "app", uid 1000).
 
-Available versions: `8.4`, `8.6`
+Available versions: `8.4`
 
 ## 🐹 Go
 
