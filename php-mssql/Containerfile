@@ -1,4 +1,7 @@
-ARG BASE_IMAGE=php:8.4-apache
+#NB! ved renovates på denne skal det opprettes ny linje i matrisen over versjoner i workflow-filen
+# i |PR for matrisen settes også siste versjon inn her!
+# Renovate på major/minor bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
+ARG BASE_IMAGE=php:8.6-apache
 FROM ${BASE_IMAGE}
 ARG ODBC_VERSION=18
 

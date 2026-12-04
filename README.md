@@ -68,15 +68,10 @@ Available versions: `3.12`, `3.13`, `3.14`
 
 Not available on arm64.
 
-### Version `8.3`
-
-Based on the plain ubuntu 22.04 image. Runs as non-root (User "app", uid 1000)
-Includes the specified PHP version with MSSQL ODBC driver.
-
-### Version `8.4`
-
 Based on the official PHP image, adding SPK CA, locale, MSSQL support and composer.
 Application runs as non-root (User "app", uid 1000).
+
+Available versions: `8.4`, `8.6`
 
 ## 🐹 Go
 
