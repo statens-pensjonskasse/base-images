@@ -9,7 +9,7 @@ The container images are currently built using `podman` on internal GitHub Runne
 The `Containerfiles` take advantage of the `ARG` instruction to allow for customisation of the build process.
 Inspect each `Containerfile` for the available arguments.
 
-## 🪨 Rocky Linux 8, 9, and 10
+## 🪨 Rocky Linux
 
 Based on the latest `rockylinux` images.
 Primarily used as base images for other images.
@@ -18,10 +18,6 @@ as well as adding, but not enabling, internal Yum repositories.
 
 Available versions:
 
-* `8`
-* `8-minimal`
-* `9`
-* `9-minimal`
 * `10`
 * `10-minimal`
 
