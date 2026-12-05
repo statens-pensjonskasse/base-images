@@ -16,6 +16,9 @@ jobs:
     strategy:
       matrix:
         os_version:
+          # NB! ved renovates på disse skal det opprettes nytt innslag for versjonen i matrisen
+          # i |PR for matrisen settes også siste versjon inn som default i Containerfile!
+          # Renovate på bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
           - { version: 10, microsoft_repo_name: MS_Prod_EL }
         distro:
           - { type: -minimal, package_manager: microdnf }
@@ -98,20 +101,26 @@ jobs:
       platforms: linux/amd64,linux/arm64
       description: "Node.js ${{ matrix.version.nodejs }}${{ matrix.type.tag }} container image based on Rocky Linux 10 minimal for SPK"
 
-  php-mssql-84:
+  php-mssql:
     uses: ./.github/workflows/podman-build-and-publish.yaml
     permissions:
       contents: read
       packages: write
+    strategy:
+      matrix:
+        #NB! ved renovates på denne skal det opprettes nytt innslag for versjonen i matrisen
+        # i |PR for matrisen settes også siste versjon inn som default i Containerfile!
+        # Renovate på major/minor bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
+        php_version: [ 8.4 ]
     with:
       image_name: php-mssql
-      image_tag: 8.4
-      containerfile: php-mssql-84/Containerfile
+      image_tag: "${{ matrix.php_version }}"
+      containerfile: php-mssql/Containerfile
       build_args: >
-        BASE_IMAGE=php:8.4-apache,
+        BASE_IMAGE=php:${{ matrix.php_version }}-apache,
         ODBC_VERSION=18
       platforms: linux/amd64
-      description: PHP 8.4 image based on official php-apache image (Debian), with added support for mssql
+      description: PHP ${{ matrix.php_version }} image based on official php-apache image (Debian), with added support for mssql
 
   go:
     uses: ./.github/workflows/podman-build-and-publish.yaml
@@ -122,6 +131,9 @@ jobs:
     strategy:
       matrix:
         platform: [ linux/amd64, linux/arm64 ]
+        #NB! ved renovates på major/minor skal det opprettes nytt innslag for versjonen i matrisen
+        # i |PR for matrisen settes også siste versjon inn som default i Containerfile!
+        # Renovate på major/minor bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
         go_version:
           - 1.26.11 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
           - 1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$

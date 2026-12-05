@@ -21,7 +21,10 @@ RUN ${PACKAGE_MANAGER} ${PACKAGE_MANAGER_FLAGS} install \
 
 # Magisk variabel som blir satt til amd64 for linux/amd64 platform og arm64 for linux/arm64 platform
 ARG TARGETARCH
-ARG GO_VERSION=1.25.0
+# NB! ved renovates på go major- eller minor-versjon skal det opprettes ny linje i matrisen over versjoner i workflow-filen
+# i |PR for matrisen settes også siste versjon inn her!
+# Renovate på major/minor bump lukkes etterpå slik at renovate ikke oppretter PR på samme versjon igjen
+ARG GO_VERSION=1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
 ARG GOOS=linux
 
 ENV GO_VERSION=${GO_VERSION}

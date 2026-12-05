@@ -1,4 +1,7 @@
-ARG OS_VERSION=9
+# NB! ved renovates på denne skal det opprettes ny linje i matrisen over versjoner i workflow-filen
+# i |PR for matrisen settes også siste versjon inn her!
+# Renovate på bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
+ARG OS_VERSION=10
 ARG OS_TYPE=-minimal
 FROM rockylinux/rockylinux:${OS_VERSION}${OS_TYPE}
 
