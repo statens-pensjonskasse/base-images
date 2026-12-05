@@ -135,7 +135,7 @@ jobs:
         # i |PR for matrisen settes også siste versjon inn som default i Containerfile!
         # Renovate på major/minor bump lukkes FØR PR på matrise slik at renovate ikke oppretter PR på samme versjon igjen
         go_version:
-          - 1.26.11 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
+          - 1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
           - 1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
         include:
           - platform: linux/amd64
@@ -164,7 +164,7 @@ jobs:
     strategy:
       matrix:
         go_version:
-          - 1.26.11 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
+          - 1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
           - 1.27.4 # renovate: github-tags=golang/go extractVersion=^go(?<version>.+)$
     steps:
       - name: Set up Docker Buildx
